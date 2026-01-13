@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Amgad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <!-- <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" /> -->
+    <style>
+      /* FutureBridge Dashboard - Modern Arabic RTL Styles - BLUE/WHITE THEME */
+      :root {
+        --primary: #007bff;
+        --primary-light: #4dabf7;
+        --primary-dark: #0056b3;
+        --secondary: #ffc107;
+        --bg-dark: #f8f9fa; /* Light background */
+        --bg-card: #ffffff;
+        --bg-sidebar: #ffffff;
+        --text-primary: #212529;
+        --text-secondary: #6c757d;
+        --text-muted: #adb5bd;
+        --border-color: #dee2e6;
+        --success: #28a745;
+        --warning: #ffc107;
+        --danger: #dc3545;
+        --info: #17a2b8;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        --radius: 12px;
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Cairo", sans-serif;
+        background: var(--bg-dark);
+        color: var(--text-primary);
+        min-height: 100vh;
+        direction: rtl;
+        overflow: hidden; /* For app shell */
+      }
+
+      /* App Shell */
+      .app-shell {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+      }
+
+      /* Header */
+      .top-header {
+        height: 56px;
+        background: var(--bg-card);
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        box-shadow: var(--shadow);
+        z-index: 100;
+      }
+
+      .header-logo {
+        height: 32px;
+      }
+
+      .user-menu-btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 4px 8px;
+        border-radius: 8px;
+        transition: var(--transition);
+      }
+
+      .user-menu-btn:hover {
+        background: var(--bg-dark);
+      }
+      
+      .toolbar-btn {
+        background: transparent;
+        border: 1px solid var(--border-color);
+        color: var(--text-secondary);
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      
+      .toolbar-btn:hover {
+        background: var(--bg-dark);
+        color: var(--primary);
+      }
+
+      /* Main Layout */
+      .main-layout {
+        display: flex;
+        flex: 1;
+        overflow: hidden;
+      }
+
+      /* Sidebar */
+      .icon-sidebar {
+        width: 64px;
+        background: var(--bg-sidebar);
+        border-left: 1px solid var(--border-color);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+        gap: 16px;
+        z-index: 90;
+      }
+
+      .icon-nav-item {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-secondary);
+        text-decoration: none;
+        transition: var(--transition);
+        border: none;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .icon-nav-item:hover, .icon-nav-item.active {
+        background: rgba(0, 123, 255, 0.1);
+        color: var(--primary);
+      }
+
+      .icon-nav-spacer {
+        flex: 1;
+      }
+
+      /* Content Area */
+      .content-area {
+        flex: 1;
+        padding: 30px;
+        overflow-y: auto;
+      }
+
+      h1.welcome-title {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: var(--text-primary);
+      }
+
+      /* Apps Grid */
+      .apps-grid-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 20px;
+      }
+
+      .app-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        transition: var(--transition);
+        cursor: pointer;
+      }
+
+      .app-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        border-color: var(--primary-light);
+      }
+
+      .app-icon-large {
+        width: 60px;
+        height: 60px;
+        border-radius: 16px;
+        background: var(--bg-dark); /* Fallback */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        color: var(--primary);
+        /* Gradient backgrounds per app */
+      }
+
+      .app-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-primary);
+        text-align: center;
+      }
+
+      /* User Panel (Slide out) */
+      .apps-panel {
+        position: fixed;
+        top: 56px;
+        right: 64px; /* Next to sidebar */
+        width: 0;
+        height: calc(100vh - 56px);
+        background: var(--bg-card);
+        border-left: 1px solid var(--border-color);
+        overflow: hidden;
+        transition: width 0.3s ease;
+        z-index: 80;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.05);
+      }
+
+      .apps-panel.open {
+        width: 300px;
+      }
+      
+      .profile-header {
+        padding: 24px;
+        text-align: center;
+        border-bottom: 1px solid var(--border-color);
+        background: var(--bg-dark);
+      }
+      
+      .profile-avatar-large {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        margin: 0 auto 12px;
+        object-fit: cover;
+        border: 4px solid var(--bg-card);
+        box-shadow: var(--shadow);
+      }
+
+      .menu-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 20px;
+        color: var(--text-primary);
+        text-decoration: none;
+        transition: var(--transition);
+        font-size: 15px;
+      }
+
+      .menu-item:hover {
+        background: var(--bg-dark);
+        color: var(--primary);
+      }
+
+      .menu-item i {
+        width: 20px;
+        text-align: center;
+        color: var(--text-secondary);
+      }
+      
+      .menu-divider {
+        height: 1px;
+        background: var(--border-color);
+        margin: 8px 0;
+      }
+      
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div style="display: flex; align-items: center; gap: 16px;">
+             <!-- <img src="/static/assets/images/brand.png" alt="Amgad" class="header-logo"> -->
+             <h2 style="font-size: 20px; font-weight: 700; color: var(--primary);">أمجد</h2>
+        </div>
+
+        <div>
+            <!-- Header Actions -->
+            <a href="{{ url_for('auth.myaccounts') }}" class="toolbar-btn" title="تبديل الحساب">
+                <i class="fas fa-users"></i>
+            </a>
+        </div>
+      </header>
+
+      <!-- Main Layout -->
+      <div class="main-layout">
+        <!-- Sidebar -->
+        <aside class="icon-sidebar">
+          <a href="#" class="icon-nav-item active" title="التطبيقات">
+            <i class="fas fa-th"></i>
+          </a>
+          
+          <div class="icon-nav-spacer"></div>
+          
+          <button class="icon-nav-item" onclick="toggleUserPanel()" title="الملف الشخصي">
+             {% if current_user.profile_image %}
+                <img src="{{ url_for('static', filename='uploads/' + current_user.profile_image) }}" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;">
+             {% else %}
+                <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--primary-light); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                    {{ current_user.username[0].upper() }}
+                </div>
+             {% endif %}
+          </button>
+        </aside>
+        
+        <!-- User Panel (Hidden by default) -->
+        <div id="userPanel" class="apps-panel">
+            <div class="profile-header">
+                 {% if current_user.profile_image %}
+                    <img src="{{ url_for('static', filename='uploads/' + current_user.profile_image) }}" class="profile-avatar-large">
+                 {% else %}
+                    <div style="width: 80px; height: 80px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 32px; margin: 0 auto 12px; border: 4px solid var(--bg-card); box-shadow: var(--shadow);">
+                        {{ current_user.username[0].upper() }}
+                    </div>
+                 {% endif %}
+                 <h3 style="font-size: 18px; margin-bottom: 4px;">
+                     {% if current_user.first_name and current_user.last_name %}
+                         {{ current_user.first_name }} {{ current_user.last_name }}
+                     {% else %}
+                         {{ current_user.username }}
+                     {% endif %}
+                 </h3>
+                 <p style="font-size: 13px; color: var(--text-secondary);">{{ current_user.email }}</p>
+                 <span style="display: inline-block; padding: 4px 12px; background: rgba(0,123,255,0.1); color: var(--primary); border-radius: 20px; font-size: 12px; margin-top: 8px;">
+                     {{ current_user.account_type | title }}
+                 </span>
+            </div>
+            
+            <div style="padding: 12px 0;">
+                <a href="{{ url_for('auth.edit_account', account_id=current_user.id) }}" class="menu-item">
+                    <i class="fas fa-user-edit"></i> تعديل الملف الشخصي
+                </a>
+                <a href="{{ url_for('auth.myaccounts') }}" class="menu-item">
+                    <i class="fas fa-exchange-alt"></i> تبديل الحساب
+                </a>
+                <div class="menu-divider"></div>
+                <a href="{{ url_for('auth.logout') }}" class="menu-item" style="color: var(--danger);">
+                    <i class="fas fa-sign-out-alt" style="color: var(--danger);"></i> تسجيل الخروج
+                </a>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <main class="content-area">
+          <h1 class="welcome-title">مرحباً، {{ current_user.first_name or current_user.username }}</h1>
+          
+          <div class="apps-grid-container">
+                <!-- ABGD (LMS) - Only for Education Accounts -->
+                {% if current_user.account_type == 'education' %}
+                <a href="{{ url_for('auth.dashboard', redirect_appname='abgd') }}" target="_blank" class="app-card">
+                    <div class="app-icon-large" style="background: linear-gradient(135deg, #FFC107, #FF9800); color: white;">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <span class="app-name">ABGD (أبجد)</span>
+                    <span style="font-size: 12px; color: var(--text-secondary);">نظام إدارة التعلم</span>
+                </a>
+                {% endif %}
+
+            <!-- Swap -->
+            <a href="{{ url_for('auth.dashboard', redirect_appname='swap') }}" target="_blank" class="app-card">
+                <div class="app-icon-large" style="background: linear-gradient(135deg, #FF6B6B, #EE5253); color: white;">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+                <span class="app-name">Swap</span>
+                <span style="font-size: 12px; color: var(--text-secondary);">التجارة الالكترونية</span>
+            </a>
+            
+            <!-- FutureBridge -->
+            <a href="{{ url_for('auth.dashboard', redirect_appname='bridge') }}" target="_blank" class="app-card">
+                <div class="app-icon-large" style="background: linear-gradient(135deg, #4834d4, #686de0); color: white;">
+                    <i class="fas fa-bridge"></i>
+                </div>
+                <span class="app-name">FutureBridge</span>
+                <span style="font-size: 12px; color: var(--text-secondary);">جسر المستقبل</span>
+            </a>
+            
+            <!-- Hiyacom -->
+            <a href="{{ url_for('auth.dashboard', redirect_appname='hiyacom') }}" target="_blank" class="app-card">
+                <div class="app-icon-large" style="background: linear-gradient(135deg, #6ab04c, #badc58); color: white;">
+                    <i class="fas fa-users"></i>
+                </div>
+                <span class="app-name">Hiyacom</span>
+                <span style="font-size: 12px; color: var(--text-secondary);">تواصل اجتماعي</span>
+            </a>
+            
+            <!-- User Settings -->
+            <a href="{{ url_for('auth.myaccounts') }}" class="app-card">
+                <div class="app-icon-large" style="background: linear-gradient(135deg, #95a5a6, #7f8c8d); color: white;">
+                    <i class="fas fa-cog"></i>
+                </div>
+                <span class="app-name">إدارة الحسابات</span>
+                <span style="font-size: 12px; color: var(--text-secondary);">حساب واحد</span>
+            </a>
+          </div>
+
+          <!-- Management Section (Hidden by default, shown via JS if manager) -->
+          {% if current_user.account_type == 'education' and current_user.education_role in ['manager', 'teacher'] %}
+          <div id="managementSection" style="display: none; margin-top: 40px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                  <h2 style="font-size: 20px; font-weight: 700;">إدارة المؤسسة التعليمية</h2>
+                  <button onclick="openAddMemberModal()" style="background: var(--success); color: white; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                      <i class="fas fa-plus"></i> إضافة عضو
+                  </button>
+              </div>
+
+              <!-- Pending Requests -->
+              <div class="card" style="background: white; border-radius: 12px; padding: 20px; box-shadow: var(--shadow);">
+                  <h3 style="font-size: 16px; margin-bottom: 16px;">طلبات الانضمام المعلقة</h3>
+                  <div style="overflow-x: auto;">
+                      <table style="width: 100%; border-collapse: collapse; min-width: 600px;">
+                          <thead>
+                              <tr style="text-align: right; border-bottom: 2px solid var(--bg-dark);">
+                                  <th style="padding: 12px;">الاسم</th>
+                                  <th style="padding: 12px;">اسم المستخدم</th>
+                                  <th style="padding: 12px;">الدور</th>
+                                  <th style="padding: 12px;">الإجراءات</th>
+                              </tr>
+                          </thead>
+                          <tbody id="pendingMembersTable">
+                              <tr>
+                                  <td colspan="4" style="text-align: center; padding: 20px; color: var(--text-secondary);">جار التحميل...</td>
+                              </tr>
+                          </tbody>
+                      </table>
+                  </div>
+              </div>
+          </div>
+          {% endif %}
+        </main>
+      </div>
+    </div>
+
+    <!-- Add Member Modal -->
+    <div id="addMemberModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 200; align-items: center; justify-content: center;">
+        <div style="background: white; width: 90%; max-width: 500px; border-radius: 12px; padding: 24px;">
+            <h3 style="margin-bottom: 20px;">إضافة عضو جديد</h3>
+            <form id="addMemberForm" onsubmit="handleAddMember(event)">
+                <div style="margin-bottom: 12px;">
+                    <label style="display: block; margin-bottom: 4px;">اسم المستخدم</label>
+                    <input type="text" name="username" required style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+                <div style="display: flex; gap: 12px; margin-bottom: 12px;">
+                    <div style="flex: 1;">
+                        <label style="display: block; margin-bottom: 4px;">الاسم الأول</label>
+                        <input type="text" name="first_name" required style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    <div style="flex: 1;">
+                        <label style="display: block; margin-bottom: 4px;">اسم العائلة</label>
+                        <input type="text" name="last_name" required style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                </div>
+                <div style="margin-bottom: 12px;">
+                    <label style="display: block; margin-bottom: 4px;">كلمة المرور</label>
+                    <input type="password" name="password" required style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 4px;">الدور</label>
+                    <select name="role" required style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                        <option value="student">طالب</option>
+                        <option value="teacher">معلم</option>
+                        <option value="manager">مدير</option>
+                    </select>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 12px;">
+                    <button type="button" onclick="closeAddMemberModal()" style="padding: 8px 16px; background: #eee; border: none; border-radius: 4px; cursor: pointer;">إلغاء</button>
+                    <button type="submit" style="padding: 8px 16px; background: var(--primary); color: white; border: none; border-radius: 4px; cursor: pointer;">أضف العضو</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ... (Existing Scripts) ...
+
+        // Management Logic
+        document.addEventListener('DOMContentLoaded', function() {
+            fetchPendingMembers();
+        });
+
+        function fetchPendingMembers() {
+            fetch('/api/members/pending')
+                .then(response => {
+                    if (response.ok) return response.json();
+                    throw new Error('Not a manager');
+                })
+                .then(data => {
+                    // If successful, show the management section
+                    document.getElementById('managementSection').style.display = 'block';
+                    
+                    const tbody = document.getElementById('pendingMembersTable');
+                    if (data.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 20px; color: var(--text-secondary);">لا توجد طلبات معلقة</td></tr>';
+                        return;
+                    }
+                    
+                    tbody.innerHTML = data.map(user => `
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 12px;">${user.name}</td>
+                            <td style="padding: 12px;">${user.username}</td>
+                            <td style="padding: 12px;">
+                                <span style="background: #e3f2fd; color: #1976d2; padding: 4px 8px; border-radius: 4px; font-size: 12px;">
+                                    ${user.role}
+                                </span>
+                            </td>
+                            <td style="padding: 12px;">
+                                <button onclick="approveMember(${user.id})" style="background: var(--success); color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 13px;">
+                                    قبول
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('');
+                })
+                .catch(err => {
+                    // Not a manager or error, keep hidden
+                    console.log('Management panel hidden:', err);
+                });
+        }
+
+        function approveMember(userId) {
+            if (!confirm('هل أنت متأكد من قبول هذا العضو؟')) return;
+            
+            fetch('/api/members/approve', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ user_id: userId })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    fetchPendingMembers(); // Refresh
+                } else {
+                    alert('حدث خطأ');
+                }
+            });
+        }
+
+        // Modal Logic
+        function openAddMemberModal() {
+            document.getElementById('addMemberModal').style.display = 'flex';
+        }
+
+        function closeAddMemberModal() {
+            document.getElementById('addMemberModal').style.display = 'none';
+        }
+
+        function handleAddMember(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+            
+            fetch('/api/members/create', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(res => res.json())
+            .then(result => {
+                if (result.status === 'success') {
+                    alert('تم إضافة العضو بنجاح');
+                    closeAddMemberModal();
+                    // Optionally refresh list if we showed approved members too
+                } else {
+                    alert(result.message || 'حدث خطأ');
+                }
+            });
+        }
+    </script>
+  </body>
+</html>

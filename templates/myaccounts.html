@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ar" class="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حساباتي - Amgad</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+    <style>
+        /* Additional styles for accounts page */
+        .login-container {
+            max-width: 800px;
+            width: 90%;
+            height: 85vh;
+        }
+        
+        .login-header {
+            flex-shrink: 0;
+        }
+        
+        .login-header h1 {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+        
+        .login-header p {
+            font-size: 14px;
+        }
+        
+        /* Current Account */
+        .current-account {
+            background: #f8f9fa;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .current-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 600;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .avatar-personal { background: #1a73e8; }
+        .avatar-education { background: #34a853; }
+        .avatar-enterprise { background: #ea4335; }
+        
+        .current-info {
+            flex: 1;
+        }
+        
+        .current-label {
+            font-size: 11px;
+            color: #5f6368;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .current-name {
+            font-size: 16px;
+            font-weight: 500;
+            color: #202124;
+        }
+        
+        .current-email {
+            font-size: 13px;
+            color: #5f6368;
+        }
+        
+        .current-badge {
+            padding: 4px 12px;
+            background: #e8f0fe;
+            color: #1a73e8;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .current-actions .btn-edit {
+            background: none;
+            border: none;
+            color: #1a73e8;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 8px;
+        }
+        
+        /* Section Title */
+        .section-title {
+            font-size: 12px;
+            color: #5f6368;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            padding-right: 4px;
+        }
+        
+        /* Accounts List */
+        .accounts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+        
+        .account-item {
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .account-item:hover {
+            background: #f8f9fa;
+            border-color: #1a73e8;
+        }
+        
+        .account-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .account-info {
+            flex: 1;
+        }
+        
+        .account-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: #202124;
+        }
+        
+        .account-email {
+            font-size: 12px;
+            color: #5f6368;
+        }
+        
+        .account-badges {
+            display: flex;
+            gap: 6px;
+            margin-top: 4px;
+        }
+        
+        .badge {
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 500;
+        }
+        
+        .badge-type {
+            background: #e8f0fe;
+            color: #1a73e8;
+        }
+        
+        .badge-primary {
+            background: #fef7e0;
+            color: #f9ab00;
+        }
+        
+        .account-actions {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .btn-icon {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 12px;
+            text-decoration: none;
+            background: transparent;
+            color: #5f6368;
+        }
+        
+        .btn-icon:hover {
+            background: #f1f3f4;
+        }
+        
+        .btn-switch {
+            color: #1a73e8;
+        }
+        
+        .btn-delete {
+            color: #d93025;
+        }
+        
+        /* Add Account Button */
+        .add-account-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px dashed #dadce0;
+            border-radius: 8px;
+            background: transparent;
+            color: #1a73e8;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+        
+        .add-account-btn:hover {
+            border-color: #1a73e8;
+            background: #f8f9fa;
+        }
+        
+        .add-account-btn i {
+            font-size: 16px;
+        }
+        
+        /* Footer */
+        .page-footer {
+            text-align: center;
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid #dadce0;
+        }
+        
+        .page-footer a {
+            color: #1a73e8;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .page-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Delete form inline */
+        .delete-form {
+            display: inline;
+        }
+        
+        .delete-form button {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+        }
+        
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .empty-state i {
+            font-size: 48px;
+            color: #dadce0;
+            margin-bottom: 16px;
+        }
+        
+        .empty-state h3 {
+            color: #202124;
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+        
+        .empty-state p {
+            color: #5f6368;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="language-selector">
+        <select id="language-select" onchange="changeLanguage(this.value)">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+        </select>
+    </div>
+    
+    <div class="login-container">
+        <div class="brand-section">
+            <img src="/static/assets/images/brand.png" alt="Brand">
+        </div>
+        
+        <div class="login-content">
+            <div class="login-header">
+                <h1>حساب واحد لكل خدمات امجد</h1>
+                <p>One account for all Amgad services</p>
+            </div>
+            
+            <div class="login-body">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="flash-messages">
+                            {% for category, message in messages %}
+                                <div class="flash-message {{ category }}">{{ message }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+                
+                {% if current_account %}
+                <!-- Current Account -->
+                <div class="current-account" {% if next_url %}onclick="window.location.href='{{ url_for('auth.switch_account', account_id=current_account.id, next=next_url) }}'" style="cursor: pointer;"{% endif %}>
+                    {% if current_account.profile_image %}
+                        <img src="{{ url_for('static', filename='uploads/' + current_account.profile_image) }}" alt="Profile" class="current-avatar" style="object-fit: cover; width: 64px; height: 64px; border-radius: 50%;">
+                    {% else %}
+                        <div class="current-avatar avatar-{{ current_account.account_type }}">
+                            {{ current_account.username[0].upper() }}
+                        </div>
+                    {% endif %}
+                    <div class="current-info">
+                        <div class="current-label">الحساب الحالي</div>
+                        <div class="current-name">
+                            <a href="{{ url_for('auth.dashboard') }}" style="color: inherit; text-decoration: none;">
+                                {% if current_account.first_name and current_account.last_name %}
+                                    {{ current_account.first_name }} {{ current_account.last_name }}
+                                {% else %}
+                                    {{ current_account.username }}
+                                {% endif %}
+                            </a>
+                        </div>
+                        <div class="current-email">{{ current_account.email }}</div>
+                    </div>
+                    <span class="current-badge">{{ current_account.account_type | title }}</span>
+                    <div class="current-actions" onclick="event.stopPropagation();">
+                        <a href="{{ url_for('auth.edit_account', account_id=current_account.id) }}" class="btn-edit" title="تعديل">
+                            <i class="fas fa-pen"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Other Accounts -->
+                {% if accounts | length > 1 %}
+                <div class="section-title">التبديل إلى حساب آخر</div>
+                <div class="accounts-list">
+                    {% for account in accounts %}
+                        {% if account.id != current_account.id %}
+                        <div class="account-item" onclick="window.location.href='{{ url_for('auth.switch_account', account_id=account.id, next=next_url) }}'">
+                            {% if account.profile_image %}
+                                <img src="{{ url_for('static', filename='uploads/' + account.profile_image) }}" alt="Profile" class="account-avatar" style="object-fit: cover; width: 40px; height: 40px; border-radius: 50%;">
+                            {% else %}
+                                <div class="account-avatar avatar-{{ account.account_type }}">
+                                    {{ account.username[0].upper() }}
+                                </div>
+                            {% endif %}
+                            <div class="account-info">
+                                <div class="account-name">
+                                    {% if account.first_name and account.last_name %}
+                                        {{ account.first_name }} {{ account.last_name }}
+                                    {% else %}
+                                        {{ account.username }}
+                                    {% endif %}
+                                </div>
+                                <div class="account-email">{{ account.email }}</div>
+                                <div class="account-badges">
+                                    <span class="badge badge-type">{{ account.account_type | title }}</span>
+                                    {% if account.is_primary_account() %}
+                                        <span class="badge badge-primary">⭐ رئيسي</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="account-actions" onclick="event.stopPropagation();">
+                                <a href="{{ url_for('auth.switch_account', account_id=account.id, next=next_url) }}" class="btn-icon btn-switch" title="تبديل">
+                                    <i class="fas fa-arrow-right-arrow-left"></i>
+                                </a>
+                                <a href="{{ url_for('auth.edit_account', account_id=account.id) }}" class="btn-icon" title="تعديل">
+                                    <i class="fas fa-pen"></i>
+                                </a>
+                                {% if not account.is_primary_account() %}
+                                    <form action="{{ url_for('auth.delete_account', account_id=account.id) }}" method="POST" class="delete-form" onsubmit="return confirm('هل تريد حذف هذا الحساب نهائياً؟');">
+                                        <button type="submit" class="btn-icon btn-delete" title="حذف">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% else %}
+                <!-- Empty State -->
+                <div class="empty-state">
+                    <i class="fas fa-user-plus"></i>
+                    <h3>مرحباً بك</h3>
+                    <p>أنشئ حسابك الأول للبدء</p>
+                </div>
+                {% endif %}
+                
+                <!-- Actions -->
+                <div class="action-buttons" style="display: flex; gap: 12px; margin-top: 16px;">
+                    <a href="{{ url_for('auth.add_account') }}" class="add-account-btn" style="flex: 1;">
+                        <i class="fas fa-plus"></i>
+                        {% if current_account %}إضافة حساب جديد{% else %}إنشاء حساب{% endif %}
+                    </a>
+                    
+                    {% if current_account %}
+                    <a href="{{ url_for('auth.link_account') }}" class="add-account-btn" style="flex: 1; border-style: solid; background: #fff;">
+                        <i class="fas fa-link"></i>
+                        تسجيل دخول بحساب سابق
+                    </a>
+                    {% endif %}
+                </div>
+                
+                <div class="page-footer">
+                    {% if current_account %}
+                        <a href="{{ url_for('auth.dashboard') }}">← العودة للوحة التحكم</a>
+                    {% else %}
+                        لديك حساب؟ <a href="{{ url_for('auth.login') }}">تسجيل الدخول</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function changeLanguage(language) {
+            window.location.search = '?lang=' + language;
+        }
+    </script>
+</body>
+</html>

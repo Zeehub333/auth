@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="ar" class="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب جديد - Amgad</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+    <style>
+        /* Additional styles for add account page */
+        .login-container {
+            max-width: 800px;
+            width: 90%;
+            height: 85vh;
+        }
+        
+        .login-header, .progress-steps {
+            flex-shrink: 0;
+        }
+        
+        /* Progress Steps */
+        .progress-steps {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+        
+        .progress-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #dadce0;
+            transition: all 0.3s;
+        }
+        
+        .progress-dot.active {
+            background: #1a73e8;
+            width: 24px;
+            border-radius: 4px;
+        }
+        
+        .progress-dot.completed {
+            background: #34a853;
+        }
+        
+        /* Step Content */
+        .step-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .step-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .step-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        
+        .step-header h2 {
+            font-size: 20px;
+            font-weight: 400;
+            color: #202124;
+            margin-bottom: 4px;
+        }
+        
+        .step-header p {
+            color: #5f6368;
+            font-size: 14px;
+        }
+        
+        /* Type Cards */
+        .type-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .type-card {
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            padding: 16px 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .type-card:hover {
+            border-color: #1a73e8;
+            background: #f8f9fa;
+        }
+        
+        .type-card.selected {
+            border-color: #1a73e8;
+            background: #e8f0fe;
+        }
+        
+        .type-card input[type="radio"] {
+            display: none;
+        }
+        
+        .type-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        
+        .type-personal .type-icon { background: #e8f0fe; color: #1a73e8; }
+        .type-school .type-icon { background: #e6f4ea; color: #34a853; }
+        .type-enterprise .type-icon { background: #fce8e6; color: #ea4335; }
+        
+        .type-info {
+            flex: 1;
+        }
+        
+        .type-info h3 {
+            font-size: 16px;
+            font-weight: 500;
+            color: #202124;
+            margin-bottom: 2px;
+        }
+        
+        .type-info p {
+            font-size: 13px;
+            color: #5f6368;
+        }
+        
+        .type-email {
+            font-size: 12px;
+            color: #1a73e8;
+            margin-top: 4px;
+            font-family: monospace;
+            direction: ltr;
+            text-align: left;
+        }
+        
+        .type-check {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #dadce0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: transparent;
+            transition: all 0.2s;
+        }
+        
+        .type-card.selected .type-check {
+            background: #1a73e8;
+            border-color: #1a73e8;
+            color: white;
+        }
+        
+        /* Form Row */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        /* Email Preview */
+        .email-preview {
+            background: #f8f9fa;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            padding: 12px 16px;
+            margin-top: 8px;
+        }
+        
+        .email-preview-label {
+            font-size: 11px;
+            color: #5f6368;
+            margin-bottom: 4px;
+        }
+        
+        .email-preview-value {
+            font-size: 14px;
+            font-weight: 500;
+            color: #202124;
+            font-family: monospace;
+            direction: ltr;
+            text-align: left;
+        }
+        
+        /* Password Strength */
+        .password-strength {
+            margin-top: 8px;
+            height: 4px;
+            border-radius: 2px;
+            background: #dadce0;
+            overflow: hidden;
+        }
+        
+        .password-strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s;
+        }
+        
+        .strength-weak { background: #ea4335; width: 33%; }
+        .strength-medium { background: #fbbc04; width: 66%; }
+        .strength-strong { background: #34a853; width: 100%; }
+        
+        /* Additional Sections */
+        .additional-section {
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .no-additional {
+            text-align: center;
+            padding: 32px 20px;
+            color: #5f6368;
+        }
+        
+        .no-additional i {
+            font-size: 40px;
+            color: #34a853;
+            margin-bottom: 12px;
+        }
+        
+        .no-additional h3 {
+            color: #202124;
+            font-weight: 400;
+            margin-bottom: 4px;
+        }
+        
+        /* Agreement */
+        .agreement-box {
+            background: #f8f9fa;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            padding: 16px;
+            margin-bottom: 16px;
+            max-height: 150px;
+            overflow-y: auto;
+            font-size: 13px;
+            color: #5f6368;
+            line-height: 1.5;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            accent-color: #1a73e8;
+        }
+        
+        .checkbox-group label {
+            font-size: 14px;
+            color: #202124;
+            cursor: pointer;
+        }
+        
+        .checkbox-group label a {
+            color: #1a73e8;
+            text-decoration: none;
+        }
+        
+        /* MFA Options */
+        .mfa-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .mfa-option {
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            padding: 12px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s;
+        }
+        
+        .mfa-option:hover {
+            border-color: #1a73e8;
+        }
+        
+        .mfa-option.selected {
+            border-color: #1a73e8;
+            background: #e8f0fe;
+        }
+        
+        .mfa-option input[type="radio"] {
+            display: none;
+        }
+        
+        .mfa-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #f1f3f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        
+        .mfa-info h4 {
+            font-size: 14px;
+            font-weight: 500;
+            color: #202124;
+            margin-bottom: 2px;
+        }
+        
+        .mfa-info p {
+            font-size: 12px;
+            color: #5f6368;
+        }
+        
+        /* Buttons */
+        .wizard-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid #dadce0;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 10px 16px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            text-align: center;
+            border: none;
+        }
+        
+        .btn-back {
+            background: #f1f3f4;
+            color: #5f6368;
+        }
+        
+        .btn-back:hover {
+            background: #e8eaed;
+        }
+        
+        .btn-next {
+            background: #1a73e8;
+            color: white;
+        }
+        
+        .btn-next:hover {
+            background: #1765cc;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        /* Form Group Select */
+        .form-group select {
+            width: 100%;
+            padding: 13px 16px;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            font-size: 16px;
+            background: #fff;
+            cursor: pointer;
+        }
+        
+        .form-group select:focus {
+            outline: none;
+            border-color: #1a73e8;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="language-selector">
+        <select id="language-select" onchange="changeLanguage(this.value)">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+        </select>
+    </div>
+    
+    <div class="login-container">
+        <div class="brand-section">
+            <img src="/static/assets/images/brand.png" alt="Brand">
+        </div>
+        
+        <div class="login-content">
+            <div class="login-header">
+                <h1>حساب واحد لكل خدمات امجد</h1>
+                <p>One account for all Amgad services</p>
+            </div>
+            
+            <!-- Progress Steps -->
+            <div class="progress-steps">
+                <div class="progress-dot active" data-step="0"></div>
+                <div class="progress-dot" data-step="1"></div>
+                <div class="progress-dot" data-step="2"></div>
+                <div class="progress-dot" data-step="3"></div>
+                <div class="progress-dot" data-step="4"></div>
+                <div class="progress-dot" data-step="5"></div>
+            </div>
+            
+            <div class="login-body">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="flash-messages">
+                            {% for category, message in messages %}
+                                <div class="flash-message {{ category }}">{{ message }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+                
+                <form id="addAccountForm" method="POST" action="{{ url_for('auth.add_account_submit') }}">
+                    <!-- Step 0: Account Type -->
+                    <div class="step-content active" data-step="0">
+                        <div class="step-header">
+                            <h2>اختر نوع الحساب</h2>
+                            <p>حدد نوع الحساب الذي تريد إنشاءه</p>
+                        </div>
+                        
+                        <div class="type-cards">
+                            <label class="type-card type-personal">
+                                <input type="radio" name="account_type" value="personal" required>
+                                <div class="type-icon"><i class="fas fa-user"></i></div>
+                                <div class="type-info">
+                                    <h3>شخصي</h3>
+                                    <p>للاستخدام الشخصي</p>
+                                    <div class="type-email">username@amgad.com</div>
+                                </div>
+                                <div class="type-check"><i class="fas fa-check"></i></div>
+                            </label>
+                            
+                            <label class="type-card type-school">
+                                <input type="radio" name="account_type" value="education">
+                                <div class="type-icon"><i class="fas fa-graduation-cap"></i></div>
+                                <div class="type-info">
+                                    <h3>تعليمي / دراسي</h3>
+                                    <p>للطلاب والمعلمين</p>
+                                    <div class="type-email">username@school.edu.sa</div>
+                                </div>
+                                <div class="type-check"><i class="fas fa-check"></i></div>
+                            </label>
+                            
+                            <label class="type-card type-enterprise">
+                                <input type="radio" name="account_type" value="enterprise">
+                                <div class="type-icon"><i class="fas fa-building"></i></div>
+                                <div class="type-info">
+                                    <h3>عمل / مؤسسة</h3>
+                                    <p>للشركات والمؤسسات</p>
+                                    <div class="type-email">username@company.co</div>
+                                </div>
+                                <div class="type-check"><i class="fas fa-check"></i></div>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 1: Credentials -->
+                    <div class="step-content" data-step="1">
+                        <div class="step-header">
+                            <h2>بيانات الحساب</h2>
+                            <p>أنشئ اسم المستخدم وكلمة المرور</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="username">اسم المستخدم</label>
+                            <input type="text" id="username" name="username" placeholder="اختر اسم مستخدم" required minlength="3" pattern="[a-zA-Z0-9_]+">
+                            
+                            <div class="email-preview">
+                                <div class="email-preview-label">بريدك الإلكتروني:</div>
+                                <div class="email-preview-value" id="generatedEmail">username@amgad.com</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">كلمة المرور</label>
+                            <input type="password" id="password" name="password" placeholder="أنشئ كلمة مرور قوية" required minlength="8">
+                            <div class="password-strength">
+                                <div class="password-strength-bar" id="passwordStrength"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirm_password">تأكيد كلمة المرور</label>
+                            <input type="password" id="confirm_password" name="confirm_password" placeholder="أعد كتابة كلمة المرور" required>
+                        </div>
+                        
+                        <input type="hidden" id="email" name="email" value="">
+                    </div>
+                    
+                    <!-- Step 2: Personal Information -->
+                    <div class="step-content" data-step="2">
+                        <div class="step-header">
+                            <h2>المعلومات الشخصية</h2>
+                            <p>أخبرنا عن نفسك</p>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="first_name">الاسم الأول</label>
+                                <input type="text" id="first_name" name="first_name" placeholder="اسمك الأول" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="last_name">اسم العائلة</label>
+                                <input type="text" id="last_name" name="last_name" placeholder="اسم العائلة" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="country">الدولة</label>
+                                <select id="country" name="country" onchange="updatePhoneCode()">
+                                    <option value="">اختر الدولة</option>
+                                    {% for c in countries %}
+                                    <option value="{{ c.code }}" data-phone="{{ c.phone }}">{{ c.name_ar }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone_number">رقم الهاتف</label>
+                                <div style="display: flex; gap: 8px; direction: ltr;">
+                                    <input type="text" id="phone_code" readonly style="width: 80px; text-align: center; background: #f1f3f4; color: #5f6368;" placeholder="+966">
+                                    <input type="tel" id="phone_number" placeholder="50xxxxxxx" style="flex: 1;">
+                                </div>
+                                <input type="hidden" id="phone" name="phone">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Additional Info -->
+                    <div class="step-content" data-step="3">
+                        <div class="step-header">
+                            <h2>معلومات إضافية</h2>
+                            <p id="additionalInfoDesc">أكمل ملفك الشخصي</p>
+                        </div>
+                        
+                        <!-- Personal -->
+                        <div id="additionalPersonal" class="additional-section">
+                            <div class="no-additional">
+                                <i class="fas fa-check-circle"></i>
+                                <h3>أنت جاهز!</h3>
+                                <p>لا توجد معلومات إضافية مطلوبة</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Education -->
+                        <div id="additionalEducation" class="additional-section hidden">
+                            <div class="form-group">
+                                <label for="education_type">نوع المؤسسة التعليمية</label>
+                                <select id="education_type" name="education_type" onchange="handleEducationTypeChange()">
+                                    <option value="">اختر النوع</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Dynamic Container for Facility Details -->
+                            <div id="facility_details_container"></div>
+                            
+                            <!-- Roles Dropdown -->
+                            <div class="form-group hidden" id="education_role_group">
+                                <label for="education_role">الدور</label>
+                                <select id="education_role" name="education_role" onchange="handleEducationRoleChange()">
+                                    <option value="">اختر الدور</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Dynamic Container for Role Details -->
+                            <div id="role_details_container"></div>
+                        </div>
+                        
+                        <!-- Enterprise -->
+                        <div id="additionalEnterprise" class="additional-section hidden">
+                            <div class="form-group">
+                                <label for="company_name">اسم الشركة</label>
+                                <input type="text" id="company_name" name="company_name" placeholder="اسم شركتك">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="job_title">المسمى الوظيفي</label>
+                                    <input type="text" id="job_title" name="job_title" placeholder="مثال: مهندس برمجيات">
+                                </div>
+                                <div class="form-group">
+                                    <label for="department">القسم</label>
+                                    <input type="text" id="department" name="department" placeholder="مثال: تقنية المعلومات">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <script>
+                        // Education Schema Definition (Merged from User Request)
+                        const EDUCATION_SCHEMA = {
+                          "school": {
+                            "label": { "en": "School", "ar": "مدرسة" },
+                            "facility_details": [
+                                { "key": "school_id", "label": { "en": "School ID", "ar": "رقم المدرسة" } },
+                                { "key": "school_name", "label": { "en": "School Name", "ar": "اسم المدرسة" } },
+                                { "key": "school_type", "label": { "en": "School Type", "ar": "نوع المدرسة" } }, // e.g., Public, Private
+                                { "key": "education_stage", "label": { "en": "Education Stage", "ar": "المرحلة التعليمية" } },
+                                { "key": "address", "label": { "en": "Address", "ar": "العنوان" } },
+                                { "key": "phone", "label": { "en": "Phone", "ar": "رقم الهاتف" } },
+                                { "key": "principal_name", "label": { "en": "Principal Name", "ar": "اسم المدير" } }
+                            ],
+                            "roles": {
+                              "student": {
+                                "label": { "en": "Student", "ar": "طالب" },
+                                "fields": [
+                                  { "key": "student_id", "label": { "en": "Student ID", "ar": "رقم الطالب" } },
+                                  { "key": "grade", "label": { "en": "Grade", "ar": "الصف" } },
+                                  { "key": "section", "label": { "en": "Section", "ar": "الشعبة" } },
+                                  { "key": "guardian_name", "label": { "en": "Guardian Name", "ar": "اسم ولي الأمر" } }
+                                ]
+                              },
+                              "teacher": {
+                                "label": { "en": "Teacher", "ar": "معلم" },
+                                "fields": [
+                                  { "key": "teacher_id", "label": { "en": "Teacher ID", "ar": "رقم المعلم" } },
+                                  { "key": "subject", "label": { "en": "Subject", "ar": "المادة" } },
+                                  { "key": "qualification", "label": { "en": "Qualification", "ar": "المؤهل العلمي" } }
+                                ]
+                              },
+                              "manager": {
+                                "label": { "en": "Manager", "ar": "مدير" },
+                                "fields": [
+                                  { "key": "manager_id", "label": { "en": "Manager ID", "ar": "رقم المدير" } },
+                                  { "key": "office", "label": { "en": "Office", "ar": "المكتب" } }
+                                ]
+                              },
+                              "supervisor": {
+                                "label": { "en": "Supervisor", "ar": "مشرف" },
+                                "fields": [
+                                  { "key": "supervisor_id", "label": { "en": "Supervisor ID", "ar": "رقم المشرف" } },
+                                  { "key": "assigned_schools", "label": { "en": "Assigned Schools", "ar": "المدارس المشرفة" }, "type": "select_multiple", "source": "school" } 
+                                ]
+                              }
+                            }
+                          },
+                          "university": {
+                            "label": { "en": "University", "ar": "جامعة" },
+                            "facility_details": [
+                                { "key": "university_id", "label": { "en": "University ID", "ar": "رقم الجامعة" } },
+                                { "key": "university_name", "label": { "en": "University Name", "ar": "اسم الجامعة" } },
+                                { "key": "established_year", "label": { "en": "Established Year", "ar": "سنة التأسيس" } },
+                                { "key": "university_type", "label": { "en": "University Type", "ar": "نوع الجامعة" } },
+                                { "key": "address", "label": { "en": "Address", "ar": "العنوان" } },
+                                { "key": "website", "label": { "en": "Website", "ar": "الموقع الإلكتروني" } },
+                                { "key": "president_name", "label": { "en": "University President", "ar": "رئيس الجامعة" } }
+                            ],
+                            "roles": {
+                              "student": {
+                                "label": { "en": "University Student", "ar": "طالب جامعي" },
+                                "fields": [
+                                  { "key": "student_id", "label": { "en": "Student ID", "ar": "الرقم الجامعي" } },
+                                  { "key": "faculty", "label": { "en": "Faculty", "ar": "الكلية" } }, // Could be dynamic select if needed
+                                  { "key": "major", "label": { "en": "Major", "ar": "التخصص" } },
+                                  { "key": "level", "label": { "en": "Level", "ar": "المستوى" } }
+                                ]
+                              },
+                              "doctor": {
+                                "label": { "en": "Doctor", "ar": "دكتور" },
+                                "fields": [
+                                  { "key": "doctor_id", "label": { "en": "Doctor ID", "ar": "رقم الدكتور" } },
+                                  { "key": "department", "label": { "en": "Department", "ar": "القسم" } },
+                                  { "key": "academic_rank", "label": { "en": "Academic Rank", "ar": "الدرجة العلمية" } }
+                                ]
+                              },
+                              "proof": {
+                                "label": { "en": "Professor", "ar": "أستاذ" },
+                                "fields": [
+                                  { "key": "professor_id", "label": { "en": "Professor ID", "ar": "رقم الأستاذ" } },
+                                  { "key": "specialization", "label": { "en": "Specialization", "ar": "مجال التخصص" } }
+                                ]
+                              },
+                              "manager": {
+                                "label": { "en": "University Manager", "ar": "مدير جامعة" },
+                                "fields": [
+                                  { "key": "manager_id", "label": { "en": "Manager ID", "ar": "رقم المدير" } },
+                                  { "key": "position", "label": { "en": "Position", "ar": "المنصب" } }
+                                ]
+                              }
+                            }
+                          },
+                          "collague": { // User provided typo, keeping as key
+                            "label": { "en": "College", "ar": "كلية" },
+                            "facility_details": [
+                                { "key": "college_id", "label": { "en": "College ID", "ar": "رقم الكلية" } },
+                                { "key": "college_name", "label": { "en": "College Name", "ar": "اسم الكلية" } },
+                                { "key": "faculty_type", "label": { "en": "Faculty Type", "ar": "نوع الكلية" } },
+                                { "key": "affiliated_university", "label": { "en": "Affiliated University", "ar": "الجامعة التابعة" }, "type": "select", "source": "university" },
+                                { "key": "dean_name", "label": { "en": "Dean Name", "ar": "اسم العميد" } },
+                                { "key": "address", "label": { "en": "Address", "ar": "العنوان" } }
+                            ],
+                            "roles": {
+                              "student": {
+                                "label": { "en": "College Student", "ar": "طالب كلية" },
+                                "fields": [
+                                  { "key": "student_id", "label": { "en": "Student ID", "ar": "رقم الطالب" } },
+                                  { "key": "program", "label": { "en": "Program", "ar": "البرنامج" } }
+                                ]
+                              },
+                              "teacher": {
+                                "label": { "en": "Instructor", "ar": "مدرس" },
+                                "fields": [
+                                  { "key": "teacher_id", "label": { "en": "Instructor ID", "ar": "رقم المدرس" } },
+                                  { "key": "course", "label": { "en": "Course", "ar": "المقرر" } }
+                                ]
+                              },
+                              "master": {
+                                "label": { "en": "Master Instructor", "ar": "محاضر أول" },
+                                "fields": [
+                                  { "key": "master_id", "label": { "en": "Master ID", "ar": "رقم المحاضر" } },
+                                  { "key": "experience_years", "label": { "en": "Experience Years", "ar": "سنوات الخبرة" } }
+                                ]
+                              }
+                            }
+                          },
+                          "institue": { // User provided typo, keeping as key
+                            "label": { "en": "Institute", "ar": "معهد" },
+                            "facility_details": [
+                                { "key": "institute_id", "label": { "en": "Institute ID", "ar": "رقم المعهد" } },
+                                { "key": "institute_name", "label": { "en": "Institute Name", "ar": "اسم المعهد" } },
+                                { "key": "institute_type", "label": { "en": "Institute Type", "ar": "نوع المعهد" } },
+                                { "key": "specialization", "label": { "en": "Specialization", "ar": "مجال التخصص" } },
+                                { "key": "license_number", "label": { "en": "License Number", "ar": "رقم الترخيص" } },
+                                { "key": "issuing_authority", "label": { "en": "Issuing Authority", "ar": "جهة الترخيص" } },
+                                { "key": "address", "label": { "en": "Address", "ar": "العنوان" } },
+                                { "key": "phone", "label": { "en": "Phone", "ar": "رقم الهاتف" } },
+                                { "key": "email", "label": { "en": "Email", "ar": "البريد الإلكتروني" } },
+                                { "key": "director_name", "label": { "en": "Director Name", "ar": "اسم مدير المعهد" } },
+                                { "key": "capacity", "label": { "en": "Student Capacity", "ar": "الطاقة الاستيعابية" } },
+                                { "key": "established_year", "label": { "en": "Established Year", "ar": "سنة التأسيس" } }
+                            ],
+                            "roles": {
+                              "student": {
+                                "label": { "en": "Trainee", "ar": "متدرب" },
+                                "fields": [
+                                  { "key": "trainee_id", "label": { "en": "Trainee ID", "ar": "رقم المتدرب" } },
+                                  { "key": "course", "label": { "en": "Course", "ar": "الدورة" } },
+                                  { "key": "duration", "label": { "en": "Duration", "ar": "مدة التدريب" } }
+                                ]
+                              },
+                              "trainer": {
+                                "label": { "en": "Trainer", "ar": "مدرب" },
+                                "fields": [
+                                  { "key": "trainer_id", "label": { "en": "Trainer ID", "ar": "رقم المدرب" } },
+                                  { "key": "specialty", "label": { "en": "Specialty", "ar": "التخصص" } }
+                                ]
+                              },
+                              "supervisor": {
+                                "label": { "en": "Supervisor", "ar": "مشرف" },
+                                "fields": [
+                                  { "key": "supervisor_id", "label": { "en": "Supervisor ID", "ar": "رقم المشرف" } },
+                                  { "key": "programs", "label": { "en": "Programs", "ar": "البرامج المشرفة" } }
+                                ]
+                              },
+                              "manager": {
+                                "label": { "en": "Institute Manager", "ar": "مدير المعهد" },
+                                "fields": [
+                                  { "key": "manager_id", "label": { "en": "Manager ID", "ar": "رقم المدير" } },
+                                  { "key": "administration_level", "label": { "en": "Administration Level", "ar": "المستوى الإداري" } }
+                                ]
+                              }
+                            }
+                          }
+                        };
+                        
+                        function initEducationForm() {
+                            const typeSelect = document.getElementById('education_type');
+                            if (!typeSelect) return;
+                            
+                            // 1. Populate Types
+                            Object.keys(EDUCATION_SCHEMA).forEach(key => {
+                                const option = document.createElement('option');
+                                option.value = key;
+                                option.textContent = EDUCATION_SCHEMA[key].label.ar; // Default to Arabic
+                                typeSelect.appendChild(option);
+                            });
+                        }
+                        
+                        function handleEducationTypeChange() {
+                            const type = document.getElementById('education_type').value;
+                            const facilityContainer = document.getElementById('facility_details_container');
+                            const roleSelect = document.getElementById('education_role');
+                            const roleGroup = document.getElementById('education_role_group');
+                            const roleContainer = document.getElementById('role_details_container');
+                            
+                            // Clear all dynamic fields
+                            facilityContainer.innerHTML = '';
+                            roleSelect.innerHTML = '<option value="">اختر الدور</option>';
+                            roleContainer.innerHTML = '';
+                            roleGroup.classList.add('hidden');
+                            
+                            if (!type) return;
+                            
+                            const schema = EDUCATION_SCHEMA[type];
+                            
+                            // 1. Render Facility Details (These are properties of the institution itself OR context)
+                            // NOTE: If the user IS creating a School/University account (i.e. acting as the entity), we show these.
+                            // BUT typically a user is a person inside an entity.
+                            // Let's assume for now we show these fields to define the entity OR we add logic to link to existing.
+                            // The user request said "Affiliated University should be a dropdown". 
+                            // This implies we select an EXISTING entity or create one. 
+                            // For this implementation, I will treat these as fields to populate *this* user's profile context.
+                            
+                            renderFields(schema.facility_details, facilityContainer);
+                            
+                            // 2. Populate Roles
+                            if (schema.roles) {
+                                Object.keys(schema.roles).forEach(roleKey => {
+                                    const role = schema.roles[roleKey];
+                                    const option = document.createElement('option');
+                                    option.value = roleKey;
+                                    option.textContent = role.label.ar;
+                                    roleSelect.appendChild(option);
+                                });
+                                roleGroup.classList.remove('hidden');
+                            }
+                            
+                            updateEmailPreview();
+                        }
+                        
+                        function handleEducationRoleChange() {
+                            const type = document.getElementById('education_type').value;
+                            const roleKey = document.getElementById('education_role').value;
+                            const roleContainer = document.getElementById('role_details_container');
+                            
+                            roleContainer.innerHTML = '';
+                            
+                            if (!type || !roleKey) return;
+                            
+                            const fields = EDUCATION_SCHEMA[type].roles[roleKey].fields;
+                            renderFields(fields, roleContainer);
+                        }
+                        
+                        function renderFields(fields, container) {
+                            if (!fields) return;
+                            
+                            // Group into rows of 2 for better layout
+                            let row = null;
+                            
+                            fields.forEach((field, index) => {
+                                if (index % 2 === 0) {
+                                    row = document.createElement('div');
+                                    row.className = 'form-row';
+                                    container.appendChild(row);
+                                }
+                                
+                                const formGroup = document.createElement('div');
+                                formGroup.className = 'form-group';
+                                
+                                const label = document.createElement('label');
+                                label.textContent = field.label.ar; // Default to Arabic
+                                formGroup.appendChild(label);
+                                
+                                // Check for special types (like Select linked to API)
+                                if (field.type === 'select' && field.source) {
+                                    const select = document.createElement('select');
+                                    select.name = field.key; // Dynamic key
+                                    if (field.key === 'affiliated_university') {
+                                         select.name = 'education_entity_id'; // Map to our backend column for linking
+                                    }
+                                    
+                                    select.innerHTML = '<option value="">جار التحميل...</option>';
+                                    formGroup.appendChild(select);
+                                    
+                                    // Fetch options
+                                    fetch(`/api/institutions/${field.source}`)
+                                        .then(r => r.json())
+                                        .then(data => {
+                                            select.innerHTML = '<option value="">اختر...</option>';
+                                            data.forEach(item => {
+                                                 const opt = document.createElement('option');
+                                                 opt.value = item.id;
+                                                 opt.textContent = item.name;
+                                                 select.appendChild(opt);
+                                            });
+                                        })
+                                        .catch(err => {
+                                            select.innerHTML = '<option value="">فشل التحميل</option>';
+                                            console.error(err);
+                                        });
+
+                                } else {
+                                    const input = document.createElement('input');
+                                    input.type = 'text';
+                                    input.name = field.key;
+                                    input.placeholder = field.label.en;
+                                    formGroup.appendChild(input);
+                                }
+                                
+                                row.appendChild(formGroup);
+                            });
+                        }
+                        
+                        // Hook into window load
+                        window.addEventListener('load', initEducationForm);
+                        
+                    </script>
+                    
+                    <!-- Step 4: Terms -->
+                    <div class="step-content" data-step="4">
+                        <div class="step-header">
+                            <h2>الشروط والأحكام</h2>
+                            <p>الرجاء مراجعة وقبول سياساتنا</p>
+                        </div>
+                        
+                        <div class="agreement-box">
+                            <strong>شروط الخدمة</strong><br>
+                            بإنشاء حساب، فإنك توافق على أن يكون عمرك 13 سنة على الأقل، وتقديم معلومات دقيقة، والمحافظة على أمان حسابك.
+                            <br><br>
+                            <strong>سياسة الخصوصية</strong><br>
+                            نجمع ونعالج بياناتك الشخصية لتقديم وتحسين خدماتنا، ولن تُباع لأطراف ثالثة.
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="agree_terms" name="agree_terms" required>
+                            <label for="agree_terms">أوافق على <a href="#">شروط الخدمة</a> و<a href="#">سياسة الخصوصية</a></label>
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="agree_newsletter" name="agree_newsletter">
+                            <label for="agree_newsletter">أرسل لي التحديثات (اختياري)</label>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 5: MFA -->
+                    <div class="step-content" data-step="5">
+                        <div class="step-header">
+                            <h2>تأمين حسابك</h2>
+                            <p>أضف التحقق بخطوتين (اختياري)</p>
+                        </div>
+                        
+                        <div class="mfa-options">
+                            <label class="mfa-option">
+                                <input type="radio" name="mfa_method" value="authenticator">
+                                <div class="mfa-icon"><i class="fas fa-mobile-alt"></i></div>
+                                <div class="mfa-info">
+                                    <h4>تطبيق المصادقة</h4>
+                                    <p>Google Authenticator أو تطبيق مشابه</p>
+                                </div>
+                            </label>
+                            
+                            <label class="mfa-option">
+                                <input type="radio" name="mfa_method" value="sms">
+                                <div class="mfa-icon"><i class="fas fa-sms"></i></div>
+                                <div class="mfa-info">
+                                    <h4>رسالة نصية</h4>
+                                    <p>استلم الرموز عبر SMS</p>
+                                </div>
+                            </label>
+                            
+                            <label class="mfa-option selected">
+                                <input type="radio" name="mfa_method" value="none" checked>
+                                <div class="mfa-icon"><i class="fas fa-forward"></i></div>
+                                <div class="mfa-info">
+                                    <h4>تخطي الآن</h4>
+                                    <p>يمكنك تفعيل هذا لاحقاً</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <input type="hidden" id="account_label" name="account_label" value="">
+                    
+                    <!-- Buttons -->
+                    <div class="wizard-buttons">
+                        <a href="{{ url_for('auth.myaccounts') }}" class="btn btn-back" id="btnBack">إلغاء</a>
+                        <button type="button" class="btn btn-next" id="btnNext">التالي</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const form = document.getElementById('addAccountForm');
+        const steps = document.querySelectorAll('.step-content');
+        const progressDots = document.querySelectorAll('.progress-dot');
+        const btnBack = document.getElementById('btnBack');
+        const btnNext = document.getElementById('btnNext');
+        let currentStep = 0;
+        let selectedAccountType = 'personal';
+        
+        // Type card selection
+        document.querySelectorAll('.type-card').forEach(card => {
+            card.addEventListener('click', function() {
+                document.querySelectorAll('.type-card').forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+                const radio = this.querySelector('input[type="radio"]');
+                radio.checked = true;
+                selectedAccountType = radio.value;
+                updateEmailPreview();
+                updateAdditionalInfoStep();
+            });
+        });
+        
+        // Phone Code Update
+        function updatePhoneCode() {
+            const select = document.getElementById('country');
+            const codeInput = document.getElementById('phone_code');
+            const option = select.options[select.selectedIndex];
+            const code = option.getAttribute('data-phone');
+            
+            if (code) {
+                codeInput.value = '+' + code;
+            } else {
+                codeInput.value = '';
+            }
+            combinePhone();
+        }
+        
+        document.getElementById('phone_number').addEventListener('input', combinePhone);
+        
+        function combinePhone() {
+            const code = document.getElementById('phone_code').value;
+            const number = document.getElementById('phone_number').value;
+            document.getElementById('phone').value = code + number;
+        }
+        
+        // MFA option selection
+        document.querySelectorAll('.mfa-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.mfa-option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+                this.querySelector('input[type="radio"]').checked = true;
+            });
+        });
+        
+        // Username change
+        document.getElementById('username').addEventListener('input', updateEmailPreview);
+        
+        function updateEmailPreview() {
+            const username = document.getElementById('username').value.toLowerCase().replace(/[^a-z0-9_]/g, '') || 'username';
+            let email = '';
+            
+            if (selectedAccountType === 'personal') {
+                email = username + '@amgad.com';
+            } else if (selectedAccountType === 'education') {
+                const institution = document.getElementById('institution')?.value.toLowerCase().replace(/[^a-z0-9]/g, '') || 'school';
+                const country = document.getElementById('edu_country')?.value || 'sa';
+                email = username + '@' + institution + '.edu.' + country;
+            } else if (selectedAccountType === 'enterprise') {
+                const company = document.getElementById('company_name')?.value.toLowerCase().replace(/[^a-z0-9]/g, '') || 'company';
+                email = username + '@' + company + '.co';
+            }
+            
+            document.getElementById('generatedEmail').textContent = email;
+            document.getElementById('email').value = email;
+        }
+        
+        // Password strength
+        document.getElementById('password').addEventListener('input', function() {
+            const strength = checkPasswordStrength(this.value);
+            const bar = document.getElementById('passwordStrength');
+            bar.className = 'password-strength-bar';
+            if (strength >= 3) bar.classList.add('strength-strong');
+            else if (strength >= 2) bar.classList.add('strength-medium');
+            else if (strength >= 1) bar.classList.add('strength-weak');
+        });
+        
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            if (password.length >= 8) strength++;
+            if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+            if (/\d/.test(password)) strength++;
+            if (/[^a-zA-Z0-9]/.test(password)) strength++;
+            return strength;
+        }
+        
+        function updateAdditionalInfoStep() {
+            const desc = document.getElementById('additionalInfoDesc');
+            document.querySelectorAll('.additional-section').forEach(s => s.classList.add('hidden'));
+            
+            if (selectedAccountType === 'personal') {
+                document.getElementById('additionalPersonal').classList.remove('hidden');
+                desc.textContent = 'لا توجد معلومات إضافية مطلوبة';
+            } else if (selectedAccountType === 'education') {
+                document.getElementById('additionalEducation').classList.remove('hidden');
+                desc.textContent = 'معلومات المؤسسة التعليمية';
+            } else if (selectedAccountType === 'enterprise') {
+                document.getElementById('additionalEnterprise').classList.remove('hidden');
+                desc.textContent = 'معلومات الشركة';
+            }
+            
+            const labels = { personal: 'شخصي', education: 'تعليمي', enterprise: 'عمل' };
+            document.getElementById('account_label').value = labels[selectedAccountType] || 'Default';
+        }
+        
+        function showStep(stepIndex) {
+            steps.forEach((step, i) => {
+                step.classList.toggle('active', i === stepIndex);
+            });
+            
+            progressDots.forEach((dot, i) => {
+                dot.classList.remove('active', 'completed');
+                if (i < stepIndex) dot.classList.add('completed');
+                else if (i === stepIndex) dot.classList.add('active');
+            });
+            
+            if (stepIndex === 0) {
+                btnBack.href = "{{ url_for('auth.myaccounts') }}";
+                btnBack.textContent = 'إلغاء';
+                btnBack.onclick = null;
+            } else {
+                btnBack.href = '#';
+                btnBack.textContent = 'السابق';
+                btnBack.onclick = (e) => { e.preventDefault(); prevStep(); };
+            }
+            
+            if (stepIndex === steps.length - 1) {
+                btnNext.textContent = 'إنشاء الحساب';
+                btnNext.onclick = submitForm;
+            } else {
+                btnNext.textContent = 'التالي';
+                btnNext.onclick = nextStep;
+            }
+            
+            currentStep = stepIndex;
+        }
+        
+        function validateCurrentStep() {
+            if (currentStep === 0) {
+                if (!document.querySelector('input[name="account_type"]:checked')) {
+                    alert('الرجاء اختيار نوع الحساب');
+                    return false;
+                }
+            }
+            
+            if (currentStep === 1) {
+                const password = document.getElementById('password').value;
+                const confirm = document.getElementById('confirm_password').value;
+                if (password !== confirm) {
+                    alert('كلمات المرور غير متطابقة');
+                    return false;
+                }
+                updateEmailPreview();
+            }
+            
+            if (currentStep === 4) {
+                if (!document.getElementById('agree_terms').checked) {
+                    alert('الرجاء الموافقة على الشروط والأحكام');
+                    return false;
+                }
+            }
+            
+            return true;
+        }
+        
+        function nextStep() {
+            if (!validateCurrentStep()) return;
+            if (currentStep < steps.length - 1) showStep(currentStep + 1);
+        }
+        
+        function prevStep() {
+            if (currentStep > 0) showStep(currentStep - 1);
+        }
+        
+        function submitForm() {
+            if (!validateCurrentStep()) return;
+            updateEmailPreview();
+            form.submit();
+        }
+        
+        function changeLanguage(language) {
+            window.location.search = '?lang=' + language;
+        }
+        
+        showStep(0);
+        updateEmailPreview();
+    </script>
+</body>
+</html>

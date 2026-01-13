@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="{{ get_locale() }}" {% if get_locale() == 'ar' %}class="rtl"{% endif %}>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Flask App</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+</head>
+<body>
+    <div class="language-selector">
+        <select id="language-select" onchange="changeLanguage(this.value)">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+        </select>
+    </div>
+    
+    <div class="login-container">
+        <div class="brand-section">
+            <img src="/static/assets/images/brand.png" alt="Brand">
+        </div>
+        
+        <div class="login-content">
+            <div class="login-header">
+                <!-- <img src="/static/assets/images/logo.png" alt="Logo" class="logo"> -->
+                <h1 id="form-title">{{ _('welcome_back') }}</h1>
+                <p id="form-subtitle">{{ _('please_sign_in') }}</p>
+            </div>
+            
+            <div class="login-body">
+                <!-- Login Form -->
+                <div id="login-form" class="form-container active">
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            <div class="flash-messages">
+                                {% for category, message in messages %}
+                                    <div class="flash-message {{ category }}">
+                                        {{ message }}
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    {% endwith %}
+                    
+                    <form method="POST" action="{{ url_for('auth.login') }}">
+                        <div class="form-group">
+                            <label for="username">اسم المستخدم أو البريد الإلكتروني</label>
+                            <input type="text" id="username" name="username" required placeholder="أدخل اسم المستخدم أو البريد الإلكتروني">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">{{ _('password') }}</label>
+                            <input type="password" id="password" name="password" required placeholder="{{ _('enter_password') }}">
+                        </div>
+                        
+                        <button type="submit" class="login-button">{{ _('sign_in') }}</button>
+                    </form>
+                    
+                    <div class="login-footer">
+                        {{ _('no_account') }} <a href="{{ url_for('auth.add_account') }}" class="morph-button">{{ _('sign_up') }}</a>
+                    </div>
+                </div>
+
+                <!-- Register Form (Hidden by default) -->
+                <div id="register-form" class="form-container" style="display: none;">
+                    <form method="POST" action="{{ url_for('auth.register') }}">
+                        <div class="form-group">
+                            <label for="reg-username">{{ _('username') }}</label>
+                            <input type="text" id="reg-username" name="username" required placeholder="{{ _('choose_username') }}">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">{{ _('email') }}</label>
+                            <input type="email" id="email" name="email" required placeholder="{{ _('enter_email') }}">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reg-password">{{ _('password') }}</label>
+                            <input type="password" id="reg-password" name="password" required placeholder="{{ _('create_password') }}">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirm_password">{{ _('confirm_password') }}</label>
+                            <input type="password" id="confirm_password" name="confirm_password" required placeholder="{{ _('confirm_password_placeholder') }}">
+                        </div>
+                        
+                        <button type="submit" class="login-button">{{ _('create_account') }}</button>
+                    </form>
+                    
+                    <div class="login-footer">
+                        {{ _('have_account') }} <button class="morph-button" onclick="morphToLogin()">{{ _('sign_in_link') }}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function morphToRegister() {
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const formTitle = document.getElementById('form-title');
+            const formSubtitle = document.getElementById('form-subtitle');
+            
+            loginForm.classList.remove('active');
+            loginForm.classList.add('morph-out');
+            
+            setTimeout(() => {
+                loginForm.style.display = 'none';
+                loginForm.classList.remove('morph-out');
+                
+                registerForm.style.display = 'block';
+                setTimeout(() => {
+                    registerForm.classList.add('morph-in');
+                    setTimeout(() => {
+                        registerForm.classList.remove('morph-in');
+                        registerForm.classList.add('active');
+                    }, 50);
+                }, 50);
+                
+                formTitle.textContent = "{{ _('create_account_title') }}";
+                formSubtitle.textContent = "{{ _('join_us') }}";
+            }, 600);
+        }
+        
+        function morphToLogin() {
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const formTitle = document.getElementById('form-title');
+            const formSubtitle = document.getElementById('form-subtitle');
+            
+            registerForm.classList.remove('active');
+            registerForm.classList.add('morph-out');
+            
+            setTimeout(() => {
+                registerForm.style.display = 'none';
+                registerForm.classList.remove('morph-out');
+                
+                loginForm.style.display = 'block';
+                setTimeout(() => {
+                    loginForm.classList.add('morph-in');
+                    setTimeout(() => {
+                        loginForm.classList.remove('morph-in');
+                        loginForm.classList.add('active');
+                    }, 50);
+                }, 50);
+                
+                formTitle.textContent = "{{ _('welcome_back') }}";
+                formSubtitle.textContent = "{{ _('please_sign_in') }}";
+            }, 600);
+        }
+        
+        function changeLanguage(language) {
+            // Placeholder: Reload for now or implement endpoint
+            window.location.search = '?lang=' + language;
+        }
+    </script>
+</body>
+</html>

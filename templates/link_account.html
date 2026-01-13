@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="{{ get_locale() }}" {% if get_locale() == 'ar' %}class="rtl"{% endif %}>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link Account - Flask App</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+</head>
+<body>
+    <div class="language-selector">
+        <select id="language-select" onchange="changeLanguage(this.value)">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+        </select>
+    </div>
+    
+    <div class="login-container">
+        <div class="brand-section">
+            <img src="/static/assets/images/brand.png" alt="Brand">
+        </div>
+        
+        <div class="login-content">
+            <div class="login-header">
+                <h1>ربط حساب سابق</h1>
+                <p>أدخل بيانات الحساب الذي تريد إضافته</p>
+            </div>
+            
+            <div class="login-body">
+                <div class="form-container active">
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            <div class="flash-messages">
+                                {% for category, message in messages %}
+                                    <div class="flash-message {{ category }}">
+                                        {{ message }}
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    {% endwith %}
+                    
+                    <form method="POST" action="{{ url_for('auth.link_account') }}">
+                        <div class="form-group">
+                            <label for="username">اسم المستخدم أو البريد الإلكتروني</label>
+                            <input type="text" id="username" name="username" required placeholder="أدخل اسم المستخدم أو البريد الإلكتروني">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">{{ _('password') }}</label>
+                            <input type="password" id="password" name="password" required placeholder="{{ _('enter_password') }}">
+                        </div>
+                        
+                        <div class="form-buttons" style="margin-top: 24px;">
+                            <a href="{{ url_for('auth.myaccounts') }}" class="btn btn-cancel" style="text-align: center; text-decoration: none; display: block;">إلغاء</a>
+                            <button type="submit" class="login-button" style="margin-top: 0;">ربط الحساب</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function changeLanguage(language) {
+            window.location.search = '?lang=' + language;
+        }
+    </script>
+</body>
+</html>

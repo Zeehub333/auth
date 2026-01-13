@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Authorize Application</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(
+          135deg,
+          #1a1a2e 0%,
+          #16213e 50%,
+          #0f3460 100%
+        );
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .consent-container {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 16px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        padding: 40px;
+        max-width: 450px;
+        width: 100%;
+        animation: slideUp 0.4s ease-out;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .app-info {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .app-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 40px;
+        color: white;
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+      }
+
+      .app-name {
+        font-size: 24px;
+        font-weight: 600;
+        color: #1a1a2e;
+        margin-bottom: 8px;
+      }
+
+      .consent-message {
+        color: #666;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      .permissions-section {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 20px;
+        margin: 25px 0;
+      }
+
+      .permissions-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 15px;
+      }
+
+      .permission-item {
+        display: flex;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid #eee;
+      }
+
+      .permission-item:last-child {
+        border-bottom: none;
+      }
+
+      .permission-icon {
+        width: 36px;
+        height: 36px;
+        background: #e8f4fd;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        color: #667eea;
+        font-size: 16px;
+      }
+
+      .permission-text {
+        flex: 1;
+      }
+
+      .permission-name {
+        font-weight: 500;
+        color: #333;
+        font-size: 14px;
+      }
+
+      .permission-desc {
+        color: #888;
+        font-size: 12px;
+        margin-top: 2px;
+      }
+
+      .button-group {
+        display: flex;
+        gap: 12px;
+        margin-top: 25px;
+      }
+
+      .btn {
+        flex: 1;
+        padding: 14px 24px;
+        border: none;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .btn-deny {
+        background: #f1f3f4;
+        color: #666;
+      }
+
+      .btn-deny:hover {
+        background: #e8eaed;
+      }
+
+      .btn-approve {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+      }
+
+      .btn-approve:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+      }
+
+      .security-note {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 12px;
+        color: #888;
+      }
+
+      .security-note a {
+        color: #667eea;
+        text-decoration: none;
+      }
+
+      .redirect-info {
+        background: #fff8e1;
+        border: 1px solid #ffe082;
+        border-radius: 8px;
+        padding: 12px 15px;
+        margin-top: 20px;
+        font-size: 12px;
+        color: #f57c00;
+      }
+
+      .redirect-info strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="consent-container">
+      <div class="app-info">
+        <div class="app-icon">🔐</div>
+        <h1 class="app-name">{{ client.client_name }}</h1>
+        <p class="consent-message">
+          This application is requesting access to your account
+        </p>
+      </div>
+
+      <div class="permissions-section">
+        <div class="permissions-title">This app will be able to:</div>
+
+        {% for scope in scopes %}
+        <div class="permission-item">
+          <div class="permission-icon">
+            {% if scope == 'openid' %} 🔑 {% elif scope == 'profile' %} 👤 {%
+            elif scope == 'email' %} ✉️ {% else %} ✓ {% endif %}
+          </div>
+          <div class="permission-text">
+            <div class="permission-name">{{ scope | title }}</div>
+            <div class="permission-desc">
+              {{ scope_descriptions.get(scope, 'Access this information') }}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <form method="post">
+        <div class="button-group">
+          <button
+            type="submit"
+            name="decision"
+            value="deny"
+            class="btn btn-deny"
+          >
+            Deny
+          </button>
+          <button
+            type="submit"
+            name="decision"
+            value="approve"
+            class="btn btn-approve"
+          >
+            Authorize
+          </button>
+        </div>
+      </form>
+
+      <div class="redirect-info">
+        <strong>🔒 Redirect to:</strong>
+        {{ redirect_uri | truncate(50) }}
+      </div>
+
+      <p class="security-note">
+        By authorizing, you agree to the app's
+        <a href="#">Terms of Service</a> and
+        <a href="#">Privacy Policy</a>
+      </p>
+    </div>
+  </body>
+</html>

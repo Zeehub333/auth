@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ar" class="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تعديل الحساب - Amgad</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+    <style>
+        /* Additional styles for edit account page */
+        .login-container {
+            max-width: 700px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .login-content {
+            padding: 32px 40px;
+        }
+        
+        /* Account Preview */
+        .account-preview {
+            background: #f8f9fa;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .preview-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 600;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .avatar-personal { background: #1a73e8; }
+        .avatar-education { background: #34a853; }
+        .avatar-enterprise { background: #ea4335; }
+        
+        .preview-info {
+            flex: 1;
+        }
+        
+        .preview-name {
+            font-size: 18px;
+            font-weight: 500;
+            color: #202124;
+            margin-bottom: 2px;
+        }
+        
+        .preview-email {
+            font-size: 14px;
+            color: #5f6368;
+            direction: ltr;
+            text-align: right;
+        }
+        
+        .preview-badges {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        
+        .badge {
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .badge-type {
+            background: #e8f0fe;
+            color: #1a73e8;
+        }
+        
+        .badge-primary {
+            background: #fef7e0;
+            color: #f9ab00;
+        }
+        
+        /* Section Title */
+        .section-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: #202124;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #dadce0;
+        }
+        
+        /* Form Group */
+        .form-group select {
+            width: 100%;
+            padding: 13px 16px;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            font-size: 16px;
+            background: #fff;
+            cursor: pointer;
+        }
+        
+        .form-group select:focus {
+            outline: none;
+            border-color: #1a73e8;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        /* Label Suggestions */
+        .label-suggestions {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .label-chip {
+            padding: 6px 14px;
+            border: 1px solid #dadce0;
+            border-radius: 16px;
+            font-size: 13px;
+            color: #5f6368;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+        }
+        
+        .label-chip:hover {
+            border-color: #1a73e8;
+            color: #1a73e8;
+            background: #e8f0fe;
+        }
+        
+        /* Danger Zone */
+        .danger-zone {
+            background: #fce8e6;
+            border: 1px solid #f6aea9;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-top: 24px;
+        }
+        
+        .danger-zone h4 {
+            color: #d93025;
+            font-size: 14px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .danger-zone p {
+            color: #5f6368;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+        
+        .btn-danger {
+            background: #d93025;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .btn-danger:hover {
+            background: #c5221f;
+        }
+        
+        .btn-danger:disabled {
+            background: #dadce0;
+            cursor: not-allowed;
+        }
+        
+        /* Buttons */
+        .form-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid #dadce0;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 10px 16px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            text-align: center;
+            border: none;
+        }
+        
+        .btn-cancel {
+            background: #f1f3f4;
+            color: #5f6368;
+        }
+        
+        .btn-cancel:hover {
+            background: #e8eaed;
+        }
+        
+        .btn-save {
+            background: #1a73e8;
+            color: white;
+        }
+        
+        .btn-save:hover {
+            background: #1765cc;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        /* Info text */
+        .info-text {
+            font-size: 12px;
+            color: #5f6368;
+            margin-top: 4px;
+        }
+        
+        .info-text i {
+            margin-left: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="language-selector">
+        <select id="language-select" onchange="changeLanguage(this.value)">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+        </select>
+    </div>
+    
+    <div class="login-container">
+        <div class="brand-section">
+            <img src="/static/assets/images/brand.png" alt="Brand">
+        </div>
+        
+        <div class="login-content">
+            <div class="login-header">
+                <h1>تعديل الحساب</h1>
+                <p>قم بتحديث معلومات حسابك</p>
+            </div>
+            
+            <div class="login-body">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="flash-messages">
+                            {% for category, message in messages %}
+                                <div class="flash-message {{ category }}">{{ message }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+                
+                <!-- Account Preview -->
+                <div class="account-preview">
+                    {% if account.profile_image %}
+                        <img src="{{ url_for('static', filename='uploads/' + account.profile_image) }}" alt="Profile" class="preview-avatar" style="object-fit: cover;">
+                    {% else %}
+                        <div class="preview-avatar avatar-{{ account.account_type }}">
+                            {{ account.username[0].upper() }}
+                        </div>
+                    {% endif %}
+                    <div class="preview-info">
+                        <div class="preview-name">{{ account.username }}</div>
+                        <div class="preview-email">{{ account.email }}</div>
+                        <div class="preview-badges">
+                            <span class="badge badge-type">{{ account.account_type | title }}</span>
+                            {% if account.is_primary_account() %}
+                                <span class="badge badge-primary">⭐ الحساب الرئيسي</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                </div>
+                
+                <form method="POST" action="{{ url_for('auth.edit_account', account_id=account.id) }}" enctype="multipart/form-data">
+                    <!-- Profile Image -->
+                    <div class="section-title">
+                        <i class="fas fa-camera"></i> صورة الملف الشخصي
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profile_image">تغيير الصورة</label>
+                        <input type="file" id="profile_image" name="profile_image" accept="image/*">
+                        <p class="info-text">اختر صورة جديدة لتحديث صورة الملف الشخصي</p>
+                    </div>
+
+                    <!-- Account Label -->
+                    <div class="section-title">
+                        <i class="fas fa-tag"></i> تسمية الحساب
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="account_label">اسم الحساب</label>
+                        <input type="text" id="account_label" name="account_label" 
+                               value="{{ account.account_label or '' }}" 
+                               placeholder="مثال: شخصي، عمل، دراسة">
+                        <p class="info-text">
+                            <i class="fas fa-info-circle"></i>
+                            اختر اسماً يساعدك في التعرف على هذا الحساب
+                        </p>
+                        
+                        <div class="label-suggestions">
+                            <span class="label-chip" onclick="setLabel('شخصي')">🏠 شخصي</span>
+                            <span class="label-chip" onclick="setLabel('عمل')">💼 عمل</span>
+                            <span class="label-chip" onclick="setLabel('دراسة')">📚 دراسة</span>
+                            <span class="label-chip" onclick="setLabel('عائلة')">👨‍👩‍👧‍👦 عائلة</span>
+                            <span class="label-chip" onclick="setLabel('تجريبي')">🧪 تجريبي</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Personal Info Section -->
+                    <div class="section-title" style="margin-top: 24px;">
+                        <i class="fas fa-user"></i> المعلومات الشخصية
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="first_name">الاسم الأول</label>
+                            <input type="text" id="first_name" name="first_name" 
+                                   value="{{ account.first_name or '' }}" 
+                                   placeholder="اسمك الأول">
+                        </div>
+                        <div class="form-group">
+                            <label for="last_name">اسم العائلة</label>
+                            <input type="text" id="last_name" name="last_name" 
+                                   value="{{ account.last_name or '' }}" 
+                                   placeholder="اسم العائلة">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="country">الدولة</label>
+                            <select id="country" name="country" onchange="updatePhoneCode()">
+                                <option value="">اختر الدولة</option>
+                                {% for c in countries %}
+                                <option value="{{ c.code }}" data-phone="{{ c.phone }}" {% if account.country == c.code %}selected{% endif %}>{{ c.name_ar }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone_number">رقم الهاتف</label>
+                            <div style="display: flex; gap: 8px; direction: ltr;">
+                                <input type="text" id="phone_code" readonly style="width: 80px; text-align: center; background: #f1f3f4; color: #5f6368;" placeholder="+966">
+                                <input type="tel" id="phone_number" placeholder="50xxxxxxx" style="flex: 1;" value="{{ account.phone }}">
+                            </div>
+                            <input type="hidden" id="phone" name="phone" value="{{ account.phone }}">
+                        </div>
+                    </div>
+                    
+                    <!-- Buttons -->
+                    <div class="form-buttons">
+                        <a href="{{ url_for('auth.myaccounts') }}" class="btn btn-cancel">إلغاء</a>
+                        <button type="submit" class="btn btn-save">
+                            <i class="fas fa-save"></i> حفظ التغييرات
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Danger Zone -->
+                {% if not account.is_primary_account() %}
+                <div class="danger-zone">
+                    <h4><i class="fas fa-exclamation-triangle"></i> منطقة الخطر</h4>
+                    <p>حذف الحساب نهائي ولا يمكن التراجع عنه. ستفقد جميع البيانات المرتبطة بهذا الحساب.</p>
+                    <form action="{{ url_for('auth.delete_account', account_id=account.id) }}" method="POST" 
+                          onsubmit="return confirm('هل أنت متأكد من حذف هذا الحساب نهائياً؟ لا يمكن التراجع عن هذا الإجراء.');">
+                        <button type="submit" class="btn-danger">
+                            <i class="fas fa-trash"></i> حذف الحساب
+                        </button>
+                    </form>
+                </div>
+                {% else %}
+                <div class="danger-zone" style="background: #f1f3f4; border-color: #dadce0;">
+                    <h4 style="color: #5f6368;"><i class="fas fa-shield-alt"></i> الحساب الرئيسي</h4>
+                    <p>لا يمكن حذف الحساب الرئيسي. يمكنك تعديل معلوماته فقط.</p>
+                    <button class="btn-danger" disabled>
+                        <i class="fas fa-trash"></i> حذف الحساب
+                    </button>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function setLabel(label) {
+            document.getElementById('account_label').value = label;
+        }
+        
+        function changeLanguage(language) {
+            window.location.search = '?lang=' + language;
+        }
+
+        // Phone Code Update
+        function updatePhoneCode() {
+            const select = document.getElementById('country');
+            const codeInput = document.getElementById('phone_code');
+            const option = select.options[select.selectedIndex];
+            const code = option.getAttribute('data-phone');
+            
+            if (code) {
+                codeInput.value = '+' + code;
+            } else {
+                codeInput.value = '';
+            }
+            combinePhone();
+        }
+        
+        document.getElementById('phone_number').addEventListener('input', combinePhone);
+        
+        function combinePhone() {
+            const code = document.getElementById('phone_code').value;
+            const number = document.getElementById('phone_number').value;
+            // Only update hidden if both parts exist or if specific logic needed
+            // For now, simple concat
+            if(code && number){
+                 document.getElementById('phone').value = code + number;
+            } else {
+                 document.getElementById('phone').value = number; // Fallback if no code
+            }
+        }
+        
+        // Initialize logic on load
+        window.addEventListener('load', function() {
+            // Extract phone number and code if exists
+            // Since we save full phone, we need to try to split it or just show it in number field if we can't parse
+            // Ideally, we saved code separately? No, likely just string.
+            // For improved UX, we could try to split based on country code.
+            
+            updatePhoneCode(); // Set initial code based on country
+            
+            // Refined load: If phone field has full number, try to strip the code from the number input?
+            // Let's keep it simple: User edits number, we re-combine.
+            // But validation warning: The values passed in {{ account.phone }} is the FULL value.
+            // If we put that in phone_number input, it will be +96650xxxx. The user sees [+966] [+96650xxxx].
+            // Fix: We should strip the code from the phone_number input if it matches.
+            
+            const fullPhone = "{{ account.phone or '' }}";
+            const codeInput = document.getElementById('phone_code');
+            const numberInput = document.getElementById('phone_number');
+            
+            if (fullPhone && codeInput.value) {
+                if (fullPhone.startsWith(codeInput.value)) {
+                    numberInput.value = fullPhone.substring(codeInput.value.length);
+                } else if (fullPhone.startsWith(codeInput.value.replace('+', ''))) {
+                     numberInput.value = fullPhone.substring(codeInput.value.replace('+', '').length);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
