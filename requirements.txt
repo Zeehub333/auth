@@ -4,3 +4,6 @@ flask-login
 psycopg2-binary
 werkzeug
 pyjwt
+
+gunicorn
+waitress
